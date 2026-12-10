@@ -1,0 +1,187 @@
+/* ==========================================================
+   TOYLANDIA CARD - style.css (mobile-first)
+   Stile "adesivo": contorni blu notte spessi come nel logo,
+   colori vivaci presi dal logo, forme tonde e giocose.
+   ========================================================== */
+:root {
+  --rosso:#E31E2D; --rosa:#E84A91; --arancio:#EE7421; --giallo:#FDC118;
+  --verde:#43B06B; --turchese:#3FAFA6; --blu:#4358A8; --viola:#6B5BA1;
+  --navy:#2B2650; --sfondo:#FFF9EE; --bianco:#FFFFFF; --grigio:#6B6885;
+  --arcobaleno: linear-gradient(90deg,var(--rosso),var(--arancio),var(--giallo),var(--verde),var(--turchese),var(--blu),var(--viola));
+  --font-titoli: "Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --font-testi: "Nunito","Segoe UI",system-ui,sans-serif;
+}
+* { box-sizing:border-box; margin:0; }
+[hidden] { display:none !important; }
+
+body {
+  font-family:var(--font-testi); font-size:17px; line-height:1.45; color:var(--navy);
+  min-height:100vh; padding-bottom:env(safe-area-inset-bottom);
+  /* Sfondo: "palloncini" colorati sfumati */
+  background-color:var(--sfondo);
+  background-image:
+    radial-gradient(circle at 8% 6%,  rgba(253,193,24,.30) 0 70px, transparent 71px),
+    radial-gradient(circle at 95% 18%, rgba(232,74,145,.20) 0 56px, transparent 57px),
+    radial-gradient(circle at 4% 58%, rgba(63,175,166,.22) 0 80px, transparent 81px),
+    radial-gradient(circle at 96% 78%, rgba(107,91,161,.18) 0 90px, transparent 91px),
+    radial-gradient(circle at 20% 96%, rgba(227,30,45,.14) 0 60px, transparent 61px);
+  background-attachment:fixed;
+}
+h2 { font-family:var(--font-titoli); font-weight:800; font-size:1.35rem; line-height:1.2; margin-bottom:6px; }
+
+/* ---------- Header ---------- */
+.header {
+  background:var(--bianco); text-align:center;
+  padding:calc(12px + env(safe-area-inset-top)) 14px 14px;
+  border-bottom:4px solid var(--navy); position:relative;
+  box-shadow:0 5px 0 var(--giallo);
+}
+.header::after { content:""; position:absolute; left:0; right:0; bottom:-12px; height:7px; background:var(--arcobaleno); }
+.header-logo { height:104px; width:auto; max-width:100%; }
+
+/* Menu a "pillola" */
+.tabs { display:flex; gap:4px; margin:12px auto 0; max-width:460px; padding:5px; background:var(--navy); border-radius:999px; }
+.tab {
+  flex:1; min-height:46px; border:0; border-radius:999px; background:transparent; color:#fff;
+  font:800 .98rem var(--font-titoli); cursor:pointer; transition:background .2s,color .2s;
+}
+.tab.active { background:var(--giallo); color:var(--navy); }
+
+/* ---------- Layout ---------- */
+.container { max-width:520px; margin:0 auto; padding:28px 14px 48px; }
+.view { display:none; }
+.view.active { display:block; }
+
+.card {
+  position:relative; overflow:hidden; background:var(--bianco);
+  border:3px solid var(--navy); border-radius:26px; box-shadow:5px 6px 0 var(--navy);
+  padding:18px; margin-bottom:22px;
+}
+/* Striscia arcobaleno in cima a ogni card */
+.card::before { content:""; display:block; height:9px; margin:-18px -18px 14px; background:var(--arcobaleno); border-bottom:3px solid var(--navy); }
+.muted { color:var(--grigio); }
+.small { font-size:.85rem; }
+.hint { text-align:center; font-weight:700; color:var(--grigio); margin:-4px 0 16px; }
+
+/* ---------- Form ---------- */
+label { display:block; font-weight:800; margin:14px 0 6px; }
+input[type="text"],input[type="tel"],input[type="email"],input[type="password"],input[type="search"],input[type="number"] {
+  width:100%; min-height:54px; padding:10px 16px; font:700 16px var(--font-testi); /* 16px: niente zoom su iPhone */
+  color:var(--navy); background:#FBFAFF; border:3px solid var(--navy); border-radius:16px;
+}
+input::placeholder { color:#A9A6C0; font-weight:400; }
+input:focus { outline:none; border-color:var(--blu); box-shadow:0 0 0 4px rgba(67,88,168,.25); }
+button:focus-visible { outline:3px solid var(--blu); outline-offset:3px; }
+.check { display:flex; gap:12px; align-items:flex-start; font-weight:400; font-size:.9rem; }
+.check input { width:28px; height:28px; flex-shrink:0; accent-color:var(--verde); }
+
+/* ---------- Bottoni ---------- */
+.btn {
+  display:block; width:100%; min-height:58px; margin-top:16px; padding:12px 18px;
+  font:800 1.12rem var(--font-titoli); color:#fff; cursor:pointer;
+  border:3px solid var(--navy); border-radius:18px; box-shadow:0 5px 0 var(--navy);
+  transition:transform .08s, box-shadow .08s, filter .15s;
+}
+.btn:hover { filter:brightness(1.06); }
+.btn:active { transform:translateY(4px); box-shadow:0 1px 0 var(--navy); }
+.btn:disabled { opacity:.45; cursor:not-allowed; filter:grayscale(.5); }
+.btn-primary { background:var(--rosso); }
+.btn-secondary { background:var(--blu); }
+.btn-success { background:var(--verde); }
+.btn-ghost { background:#fff; color:var(--navy); }
+.btn-scan { background:var(--giallo); color:var(--navy); margin:0 0 22px; min-height:68px; font-size:1.3rem; }
+.btn-link { background:none; border:0; color:var(--blu); font:800 1rem var(--font-testi); text-decoration:underline; min-height:44px; padding:0 6px; cursor:pointer; }
+.row { display:flex; gap:12px; margin-bottom:22px; }
+.row .btn { margin-top:0; }
+.row-between { display:flex; justify-content:space-between; align-items:center; }
+
+/* ==========================================================
+   TESSERA DIGITALE
+   ========================================================== */
+.tessera {
+  position:relative; overflow:hidden; color:#fff; padding:18px; margin-bottom:14px;
+  background:linear-gradient(150deg,#3A4CA0 0%,var(--viola) 55%,#8A4FA0 100%);
+  border:4px solid var(--navy); border-radius:30px; box-shadow:6px 7px 0 var(--navy);
+  animation:pop .5s cubic-bezier(.2,1.4,.4,1);
+}
+/* "Palloncini" decorativi */
+.tessera::before,.tessera::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
+.tessera::before { width:190px; height:190px; right:-70px; top:-60px; background:radial-gradient(circle at 35% 30%,rgba(253,193,24,.95),rgba(238,116,33,.85)); opacity:.9; }
+.tessera::after  { width:150px; height:150px; left:-60px; bottom:-50px; background:radial-gradient(circle at 35% 30%,rgba(232,74,145,.9),rgba(227,30,45,.7)); opacity:.75; }
+.tessera > * { position:relative; z-index:1; }
+/* Riflesso lucido, una sola volta */
+.tessera-shine { display:none; }
+
+.tessera-top { display:flex; justify-content:space-between; align-items:flex-start; }
+.tessera-logo { height:84px; background:#fff; border:3px solid var(--navy); border-radius:18px; padding:5px 12px; }
+.tessera-badge { font:800 .95rem var(--font-titoli); background:var(--navy); color:var(--giallo); padding:4px 14px; border-radius:999px; letter-spacing:1px; }
+
+.tessera-titolare { margin-top:18px; }
+.tessera-label { font-size:.78rem; font-weight:800; opacity:.85; display:block; }
+.tessera-nome { font:800 1.55rem var(--font-titoli); line-height:1.15; overflow-wrap:anywhere; text-shadow:2px 2px 0 var(--navy); }
+.tessera-codice { display:inline-block; margin-top:6px; font:700 1rem "Courier New",monospace; letter-spacing:2px; background:rgba(43,38,80,.55); padding:3px 12px; border-radius:999px; }
+
+.tessera-bottom { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:18px; }
+.punti-box { flex:1; min-width:0; }
+.tessera-punti { display:block; font:800 clamp(3.4rem,17vw,4.6rem) var(--font-titoli); line-height:.95; color:var(--giallo); text-shadow:3px 3px 0 var(--navy); }
+.qr-box { background:#fff; border:3px solid var(--navy); border-radius:18px; padding:8px; line-height:0; }
+.qr-box img,.qr-box canvas { display:block; width:128px !important; height:128px !important; }
+
+.tessera-prossimo { margin-top:16px; padding:8px 14px; font-weight:800; font-size:.92rem; text-align:center; background:rgba(255,255,255,.95); color:var(--navy); border:2px solid var(--navy); border-radius:999px; }
+@keyframes pop { from { opacity:0; transform:scale(.92) rotate(-1.5deg); } to { opacity:1; transform:none; } }
+
+/* ---------- Catalogo premi ---------- */
+.premi { list-style:none; padding:0; }
+.premio {
+  --c:var(--blu); display:flex; gap:12px; align-items:center; padding:12px; margin-top:12px;
+  border:3px dashed #BDBAD3; border-radius:20px; background:#F6F5FB;
+}
+.premio:nth-child(3n+1){--c:var(--rosa);} .premio:nth-child(3n+2){--c:var(--turchese);} .premio:nth-child(3n){--c:var(--arancio);}
+.premio-icona { width:54px; height:54px; flex-shrink:0; display:grid; place-items:center; font-size:1.8rem; border-radius:50%; background:#DDDAEC; filter:grayscale(1); opacity:.7; }
+.premio-info { flex:1; min-width:0; }
+.premio-nome { font:800 1.08rem var(--font-titoli); }
+.premio-stato { font-size:.85rem; color:var(--grigio); font-weight:700; }
+.premio-punti { font:800 1.05rem var(--font-titoli); white-space:nowrap; background:#fff; border:2px solid var(--navy); border-radius:999px; padding:2px 10px; }
+.progress { height:10px; background:#DDDAEC; border:2px solid var(--navy); border-radius:10px; margin-top:6px; overflow:hidden; }
+.progress > span { display:block; height:100%; background:var(--c); }
+/* Premio sbloccato */
+.premio.sbloccato { border:3px solid var(--navy); background:#EAF8EF; box-shadow:3px 3px 0 var(--verde); }
+.premio.sbloccato .premio-icona { background:var(--c); filter:none; opacity:1; border:3px solid var(--navy); }
+.premio.sbloccato .premio-stato { color:#1F7D47; font-weight:800; }
+.premio.sbloccato .progress > span { background:var(--verde); }
+
+/* ---------- Area Cassa ---------- */
+.risultati { list-style:none; padding:0; }
+.risultati li button {
+  width:100%; text-align:left; margin-top:10px; padding:12px 14px; min-height:60px; font:inherit; color:var(--navy);
+  background:#F6F5FB; border:3px solid var(--navy); border-radius:18px; cursor:pointer;
+}
+.risultati li button:active { background:var(--giallo); }
+.risultati strong { display:block; font-family:var(--font-titoli); font-size:1.1rem; }
+.risultati span { font-size:.88rem; color:var(--grigio); font-weight:700; }
+
+.cl-head { display:flex; gap:14px; align-items:center; }
+.cl-avatar { width:60px; height:60px; flex-shrink:0; display:grid; place-items:center; font:800 1.9rem var(--font-titoli); color:#fff; background:var(--rosa); border:3px solid var(--navy); border-radius:50%; }
+.cl-nome { font:800 1.35rem var(--font-titoli); line-height:1.15; overflow-wrap:anywhere; }
+.cl-punti { margin-top:12px; display:inline-block; font:800 2.8rem var(--font-titoli); line-height:1; color:var(--rosso); }
+.cassa-sezione { margin-top:20px; padding-top:16px; border-top:3px dashed #BDBAD3; }
+.anteprima { margin-top:8px; font-weight:800; color:#1F7D47; min-height:1.4em; }
+
+/* ---------- Scanner (finestra a tutto schermo) ---------- */
+.modal { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:16px; background:rgba(43,38,80,.88); }
+.modal-box { width:100%; max-width:440px; background:#fff; border:3px solid var(--navy); border-radius:26px; padding:16px; box-shadow:5px 6px 0 var(--giallo); }
+#qr-reader { margin:12px 0; border:3px solid var(--navy); border-radius:18px; overflow:hidden; background:#000; min-height:240px; }
+#qr-reader video { width:100% !important; display:block; }
+
+/* ---------- Notifiche ---------- */
+.toast {
+  position:fixed; left:14px; right:14px; bottom:calc(18px + env(safe-area-inset-bottom)); max-width:480px; margin:0 auto;
+  padding:14px 18px; background:var(--navy); color:#fff; font-weight:800; text-align:center;
+  border:3px solid #fff; border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,.3);
+  opacity:0; transform:translateY(20px); pointer-events:none; transition:opacity .25s,transform .25s; z-index:200;
+}
+.toast.show { opacity:1; transform:none; }
+.toast.ok { background:var(--verde); } .toast.err { background:var(--rosso); }
+
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+@media (min-width:600px) { .header-logo { height:128px; } }

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2B2650">
+  <title>Toylandia Card</title>
+  <link rel="icon" href="logo.png">
+  <!-- Font: Baloo 2 (titoli, giocoso) + Nunito (testi). Se non carica, si usano i font di sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER: logo + menu ============ -->
+  <header class="header">
+    <img src="logo.png" alt="Toylandia Giocattoli - Marsala" class="header-logo">
+    <nav class="tabs" aria-label="Sezioni">
+      <button class="tab active" data-view="cliente" type="button">🎁 La mia tessera</button>
+      <button class="tab" data-view="cassa" type="button">🔐 Area Cassa</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ============ VISTA CLIENTE ============ -->
+    <section id="view-cliente" class="view active">
+
+      <!-- Registrazione / recupero tessera (se non c'è una tessera salvata) -->
+      <div id="cliente-auth">
+        <div class="card">
+          <h2>Crea la tua Toylandia Card</h2>
+          <p class="muted">Registrati e ricevi subito <strong>10 punti di benvenuto</strong>! 🎉</p>
+          <form id="form-registrazione" novalidate>
+            <label for="reg-nome">Nome e cognome</label>
+            <input id="reg-nome" type="text" autocomplete="name" placeholder="Es. Maria Rossi" required>
+
+            <label for="reg-telefono">Telefono</label>
+            <input id="reg-telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="Es. 333 1234567" required>
+
+            <label class="check">
+              <input id="reg-privacy" type="checkbox" required>
+              <span>Acconsento al trattamento dei miei dati personali per la gestione della tessera fedeltà, ai sensi del Reg. UE 2016/679 (GDPR). *</span>
+            </label>
+
+            <button class="btn btn-primary" type="submit">Crea la mia tessera</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Hai già una tessera?</h2>
+          <form id="form-recupero" novalidate>
+            <label for="rec-codice">Inserisci il tuo codice</label>
+            <input id="rec-codice" type="text" autocapitalize="characters" autocomplete="off" placeholder="TYL-XXXXXX" required>
+            <button class="btn btn-secondary" type="submit">Recupera tessera</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tessera digitale -->
+      <div id="cliente-card" hidden>
+        <article class="tessera">
+          <div class="tessera-top">
+            <img src="logo.png" alt="Toylandia" class="tessera-logo">
+            <span class="tessera-badge">Card</span>
+          </div>
+
+          <div class="tessera-titolare">
+            <span class="tessera-label">Titolare</span>
+            <p class="tessera-nome" id="t-nome"></p>
+            <p class="tessera-codice" id="t-codice"></p>
+          </div>
+
+          <div class="tessera-bottom">
+            <div class="punti-box">
+              <span class="tessera-label">I tuoi punti</span>
+              <span class="tessera-punti" id="t-punti">0</span>
+            </div>
+            <div class="qr-box"><div id="t-qr"></div></div>
+          </div>
+
+          <p class="tessera-prossimo" id="t-prossimo"></p>
+        </article>
+
+        <p class="hint">Mostra il QR in cassa per accumulare punti</p>
+
+        <div class="row">
+          <button id="btn-aggiorna" class="btn btn-secondary" type="button">🔄 Aggiorna saldo</button>
+          <button id="btn-esci" class="btn btn-ghost" type="button">Cambia / Esci</button>
+        </div>
+
+        <div class="card">
+          <h2>🏆 Catalogo premi</h2>
+          <ul id="lista-premi" class="premi"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISTA CASSA ============ -->
+    <section id="view-cassa" class="view">
+
+      <div id="cassa-login" class="card">
+        <h2>Accesso staff</h2>
+        <form id="form-login" novalidate>
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+          <button class="btn btn-primary" type="submit">Accedi</button>
+        </form>
+      </div>
+
+      <div id="cassa-panel" hidden>
+        <!-- Scanner QR: il modo più veloce per trovare un cliente -->
+        <button id="btn-scan" class="btn btn-scan" type="button">📷 Scansiona QR tessera</button>
+
+        <div class="card">
+          <div class="row-between">
+            <h2>Cerca cliente</h2>
+            <button id="btn-logout" class="btn-link" type="button">Esci</button>
+          </div>
+          <form id="form-cerca" novalidate>
+            <input id="cerca-q" type="search" placeholder="Nome, telefono o codice TYL-..." required>
+            <button class="btn btn-secondary" type="submit">🔍 Cerca</button>
+          </form>
+          <ul id="risultati" class="risultati"></ul>
+        </div>
+
+        <div id="cliente-sel" class="card" hidden></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Finestra scanner (fotocamera) -->
+  <div id="scanner-modal" class="modal" hidden>
+    <div class="modal-box">
+      <div class="row-between">
+        <h2>Scansiona la tessera</h2>
+        <button id="btn-chiudi-scanner" class="btn-link" type="button">Chiudi</button>
+      </div>
+      <div id="qr-reader"></div>
+      <p class="muted small">Inquadra il QR code sulla tessera del cliente.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Librerie esterne (versioni fissate) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
